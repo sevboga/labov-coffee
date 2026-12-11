@@ -16,7 +16,7 @@
 
     <!-- retrieve our own js-->
     <script src="{% static 'main/js/theme.js' %}" defer></script>
-    {#for the weather.js on main/index #}
+    {#for the weather.js on main/home #}
     {% block scripts %}
     {% endblock %}
 
@@ -30,7 +30,7 @@
         <nav class="navbar navbar-expand-lg bg-body border-bottom labov-navbar">
             <div class="container">
                 <!--logo-->
-                <a class="navbar-brand py-0" href="{% url 'index' %}">
+                <a class="navbar-brand py-0" href="{% url 'home' %}">
                     <img class="site_logo" src="{% static 'main/img/logo/logo.png' %}" alt="LaBov Coffee logo" height="110">
                 </a>
                 <!-- title is shrinked -->
@@ -49,7 +49,7 @@
                 <!--navbar-->
                 <div class="collapse navbar-collapse" id="mainnav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="#">E-Shop</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>

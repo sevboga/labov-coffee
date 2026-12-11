@@ -3,9 +3,14 @@
 {% block title %} Page not found {% endblock %}
 
 {% block body %}
-    <div class="container py-5 text-center">
-        <h1 class="display-1 fw-bold text-labov">404</h1>
-        <p class="lead">This page does not exist.<br> Have you considered taking a coffee before you continue?</p>
-        <a href="{% url 'index' %}" class="btn btn-menu">Come with me and let's see the weather and what we recommend you.</a>
+    <div class="container py-5 text-center d-flex flex-column justify-content-center" style="min-height: 60vh;">
+        <i class="bi bi-cup-hot-fill display-1 text-gold"></i>
+        <h1 class="display-1 fw-bold text-labov mb-0">404</h1>
+        <p class="fs-4 fw-bold mb-2">Oops! This page does not exist.</p>
+        <p class="lead text-body-secondary mb-4">Have you considered taking a coffee before you continue?</p>
+        <div>
+            <a href="{% url 'index' %}" class="btn btn-menu me-2">Back to Home</a>
+            <a href="{% url 'about' %}" class="btn btn-outline-secondary">About us</a>
+        </div>
     </div>
 {% endblock %}
