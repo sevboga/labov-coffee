@@ -1,9 +1,11 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .forms import ContactForm
 
 def home(request):
     return render(request, 'main/home.html')
 
-#about page
+#about page section
 
 #team cards & carusel stored in lists, html is written once with a for loop
 
@@ -32,4 +34,43 @@ def about(request):
     return render(request, 'main/about.html', {
         'team': team,
         'photos': photos,
+    })
+
+
+#contact page section
+
+#send button
+
+
+#working hours (like grid cards and carusel)
+hours = [
+('Monday', '06:30 – 19:00'),
+    ('Tuesday', '06:30 – 19:00'),
+    ('Wednesday', '06:30 – 19:00'),
+    ('Thursday', '06:30 – 19:00'),
+    ('Friday', '06:30 – 19:00'),
+    ('Saturday', '08:00 – 19:00'),
+    ('Sunday', '08:00 – 14:00'),
+]
+
+
+
+def contact(request):
+    #sending the form
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        #validation from the server
+        if form.is_valid():
+            form.save()
+            #the meassage is now saved through the model, and SQL injections are avoided
+            messages.success(request, 'Thank you for your message!')
+            #refreshing, to avoid resubmition
+            return redirect('contact')
+    #empty form
+    else:
+        form = ContactForm()
+
+    return render(request, 'main/contact.html', {
+        'form': form,
+        'hours': hours
     })
