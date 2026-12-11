@@ -1,16 +1,16 @@
-{% extends "home/layout.html" %}
+{% extends "main/layout.html" %}
 {% load static %}
 
 {% block title %}Home{% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'home/js/weather.js' %}" defer></script>
+    <script src="{% static 'main/js/weather.js' %}" defer></script>
 {% endblock %}
 
 {% block body %}
     <!--banner-->
     <section class="position-relative">
-        <img src="{% static 'home/img/other/banner.png' %}" class="img-fluid w-100 d-block" alt="Coffee and pastries at LaBov Coffee">
+        <img src="{% static 'main/img/other/banner.png' %}" class="img-fluid w-100 d-block" alt="Coffee and pastries at LaBov Coffee">
         <!--dark layer-->
         <div class="banner possition-absolute top-0 start-0 w-100 h-100"></div>
         <!--centered-->
