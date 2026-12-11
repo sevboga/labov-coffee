@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,14 +27,11 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-#superuser
-#username: sevboga
-#password: sevboga_
-
 # Application definition
 
 INSTALLED_APPS = [
     'main',
+    'eshop',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -129,3 +126,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+#product photos uploaded by staff
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'

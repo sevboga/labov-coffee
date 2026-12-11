@@ -1,0 +1,36 @@
+{% extends "main/layout.html" %}
+{% load static %}
+
+{% block title %}E-Shop{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="text-labov text-center mb-5">LaBov E-Shop</h1>
+    <p class="lead text-center mb-5">Take a little piece of LaBov home with you.</p>
+
+    <!--products in cards-->
+    <div class="row row-cols-1 row-cols-sm2 row-cols-lg-3 g-4">
+        {%  for product in products  %}
+        <div class="col">
+            <div class="card h-100 text-center">
+                {% if product.image %}
+                    <img src="{{product.image.url}}" class="card-img-top" style="height: 260px; object-fit: cover; alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h2 class="menu-price fs-5">{{ product.name }}</h2>
+                    <p class="card-text">&euro;{{ product.price }}</p>
+                    {%  if product.quantity == 0 %}
+                        <span class="badge bg-secondary">Out of stock</span>
+                    {%  endif %}
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'eshop:product_detail' product.id %}" class="btn btn-menu">View</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p class="text-center"> No products yet. Come back soon!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -17,7 +17,7 @@
         <div class="position-absolute top-50 start-50 translate-middle text-center text-white w-100 px-3">
             <h1 class="display-5 fw-bold">Welcome to <span class="text-gold">LaBov</span> Coffee</h1>
             <p class="lead d-none d-md-block">Coffee, Pastry &amp; Bakery since 2019.</p>
-            <a href="#" class="btn btn-menu me-2">E-Shop</a>
+            <a href="{% url 'eshop:product_list' %}" class="btn btn-menu me-2">E-Shop</a>
             <a href="{% url 'contact' %}" class="btn btn-outline-light">Visit us</a>
         </div>
     </section>
