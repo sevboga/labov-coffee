@@ -44,3 +44,11 @@ theme_button.addEventListener("click", () => {
 //load last saved theme
 const saved_theme = localStorage.getItem("theme") || "light";
 changeTheme(saved_theme);
+
+//indicating the current tab
+document.querySelectorAll(".labov-navbar .nav-link").forEach(link => {
+    if (link.getAttribute("href") === location.pathname) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+    }
+});
