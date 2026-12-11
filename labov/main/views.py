@@ -66,9 +66,12 @@ def contact(request):
             messages.success(request, 'Thank you for your message!')
             #refreshing, to avoid resubmition
             return redirect('contact')
-    # failed validation form
+        # failed validation form
+        else:
+            messages.error(request, 'Your message was not sent. Please correct the fields bellow.')
+    # clear form
     else:
-        messages.error(request, 'Your message was not submitted. Please create the fields below.')
+        form = ContactForm()
 
     return render(request, 'main/contact.html', {
         'form': form,

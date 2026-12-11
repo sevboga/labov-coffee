@@ -27,6 +27,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+#superuser
+#username: sevboga
+#password: sevboga_
 
 # Application definition
 
