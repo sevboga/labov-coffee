@@ -6,7 +6,6 @@
 <div class="container py-5">
     <h1 class="text-labov">Our Menu</h1>
     <p class="lead">Coffee, fresh pies and pastries, sandwiches, salads and crepes, all made daily.</p>
-    <p><i class="bi bi-telephone-fill me-2"></i>Order by phone: <a href="tel:+302106470141">+30 210 647 0141</a></p>
 
     <!--accordeon menu-->
     <div class="accordion my-4" id="menu_accordion">
@@ -43,5 +42,15 @@
         {% endfor %}
     </div>
     <p class="small text-body-secondary">Prices include all taxes and may change without notice.</p>
+        <div class="alert alert-success" role="alert">
+            <i class="bi bi-bicycle me-2"></i>
+            <strong>Delivery</strong> Monday to Saturday, 06:30-19:00. Minimum order &euro;3.
+            Call <a href="tel:2106470141" class="alert-link">+30 210 6470 141</a> or
+            <a href="tel:6987555405" class="alert-link">+30 698 7555 405</a>.
+        </div>
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Allergic to an ingredient or food? Please let our staff know. We will be more than happy to help.
+        </div>
 </div>
 {% endblock %}
