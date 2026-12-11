@@ -1,10 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{%  extends "main/layout.html" %}
 
-</body>
-</html>
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+ <div class="container py-5">
+        <h1 class="text-labov mb-4">Contact us</h1>
+
+        <div class="row g-5">
+            <!--contact us form-->
+            <div class="col-md-6">
+                <h2 class="fs-4">Send us a message</h2>
+                <!--The constraints and the validation are implemented in the model.py-->
+                <form id="contact_form" action="{% url 'contact' %}" method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        <!--error message if the check fails-->
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" id="send_btn" class="btn btn-menu">Send</button>
+                </form>
+            </div>
+            <!--maps and details-->
+            <div class="col-md-6">
+                <h2 class="fs-4">Find us</h2>
+                <div class="ratio ratio-16x9">
+                    <!-- embedded from google maps-->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3144.0015593570083!2d23.75659197660919!3d38.00042409912886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1a30fedf849fb%3A0x70adb4aeaaf55acc!2sLA%20BOV!5e0!3m2!1sen!2sgr!4v1793979974011!5m2!1sen!2sgr"
+                        title="Map of Labov Coffee"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+            <!-- contact details-->
+                <div class="row mt-4 g-3">
+                    <!--left side-->
+                    <div class="col-lg-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><a href="https://maps.app.goo.gl/rWkwtmDkVS2xTajM7" target="_blank">Vrilissou 81, Athina  114 76</a></li>
+                            <li class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><a href="tel:+302106470141">+30 210 647 0141</a></li>
+                            <li class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><a href="mailto:menboga@outlook.com">menboga@outlook.com</a></li>
+                        </ul>
+                        <!--social media-->
+                        <div class="mt-4">
+                            <h3 class="fs-5">You can also find us on:</h3>
+                            <a href="https://www.instagram.com/la_bov/" target="_blank" class="me-3 text-decoration-none text-body">
+                                <i class="bi bi-instagram text-gold fs-4 me-1"></i>
+                                Instagram
+                            </a>
+                            <a href="https://www.facebook.com/LaBov19/" target="_blank" class="me-3 text-decoration-none text-body">
+                                <i class="bi bi-facebook text-gold fs-4 me-1"></i>
+                                Facebook
+                            </a>
+                        </div>
+                    </div>
+                    <!--right side-->
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-clock-fill text-gold me-2"></i>
+                            <div class="opening-hours">
+                                <h3 class="fs-5">Working hours</h3>
+                                {% for day, time in hours %}
+                                <div><span>{{ day }}:</span> {{ time }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+ </div>
+{% endblock %}

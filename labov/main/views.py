@@ -44,7 +44,7 @@ def about(request):
 
 #working hours (like grid cards and carusel)
 hours = [
-('Monday', '06:30 – 19:00'),
+    ('Monday', '06:30 – 19:00'),
     ('Tuesday', '06:30 – 19:00'),
     ('Wednesday', '06:30 – 19:00'),
     ('Thursday', '06:30 – 19:00'),
@@ -66,9 +66,9 @@ def contact(request):
             messages.success(request, 'Thank you for your message!')
             #refreshing, to avoid resubmition
             return redirect('contact')
-    #empty form
+    # failed validation form
     else:
-        form = ContactForm()
+        messages.error(request, 'Your message was not submitted. Please create the fields below.')
 
     return render(request, 'main/contact.html', {
         'form': form,
