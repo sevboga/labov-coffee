@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .forms import ContactForm
+from .models import MenuCategory
 
 def home(request):
     return render(request, 'main/home.html')
@@ -76,4 +77,11 @@ def contact(request):
     return render(request, 'main/contact.html', {
         'form': form,
         'hours': hours
+    })
+
+#menu page
+
+def menu(request):
+    return render(request, 'main/menu.html', {
+        'categories': MenuCategory.objects.all(),
     })
