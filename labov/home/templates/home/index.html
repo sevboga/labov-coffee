@@ -1,0 +1,46 @@
+{% extends "home/layout.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'home/js/weather.js' %}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <!--banner-->
+    <section class="position-relative">
+        <img src="{% static 'home/img/other/banner.png' %}" class="img-fluid w-100 d-block" alt="Coffee and pastries at LaBov Coffee">
+        <!--dark layer-->
+        <div class="banner possition-absolute top-0 start-0 w-100 h-100"></div>
+        <!--centered-->
+        <div class="banner possition-absolute top-50 start-50 translate-middle text-center text-white w-100 px-3">
+            <h1 class="display-5 fw-bold">Welcome to <span class="text-gold">LaBov</span>Coffee</h1>
+            <p class="lead d-none d-md-block">Coffee, Pastry &amp; Bakery since 2019.</p>
+            <a href="#" class="btn btn-menu me-2">E-Shop</a>
+            <a href="#" class="btn btn-outline-light">Visit us</a>
+        </div>
+    </section>
+    <section class="container py-5">
+        <div class="row allign-items-center g-4">
+            <div class="col-md-8">
+                <h2 class="text-labov">Our Story</h2>
+                <p class="lh-lg">At La Bov Coffee, we're more than just a coffee shop. We're a little family with a big love for coffee, fresh pastries, and the simple joys of everyday life. Since 2019, we've been serving every cup with care, every treat with love, and every guest with a smile. Whether you're starting your morning or taking a well-deserved break, we're here to make your day a little warmer, sweeter, and brighter. <b>Made with love, served with a smile.</b></p>
+            </div>
+            <!--weather tab-->
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h2 class="fs-6 text-body-secondary">Weather in Athens</h2>
+                            <i id="weather_icon" class="bi bi-cloud-fill display-3 text-gold"></i>
+                            <p id="weather_temp" class="display-6 fw-bold mb-0">--</p>
+                            <p id="weather_desc" class="mb-2">Loading...</p>
+                            <p class="mb-2"><i class="bi bi-droplet-fill text-primary me-1"></i>Chance of rain: <strong id="weather_rain">---</strong></p>
+                            <p id="weather_tip" class="small mb-2"></p>
+                            <a href="https://open-meteo.com/" target="_blank" class="small text text-body-secondary">Weather data by Open-Meteo.com</a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+{% endblock %}

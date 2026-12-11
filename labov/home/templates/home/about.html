@@ -1,0 +1,70 @@
+{% extends "home/layout.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="text-labov mb-4">About LaBov</h1>
+    <!--about section-->
+    <section class="row align-items-center g-4 mb-5">
+        <div class="col-md-6">
+            <img src="{% static 'home/img/other/interior1.jpg' %}" class=" img-fluid rounded" alt="LaBov Coffee bakery interior">
+        </div>
+            <div class="col-md-6">
+                <h2 class="text-labov">Our Story</h2>
+                <p>Since 2019, LaBov Coffee has been a small family coffee shop in the heart of Athens, built around a simple idea: a good cup of coffee and a friendly smile can make someone's day better. We believe that coffee is more than just a drink. It's part of our morning routine, a reason to take a break, and a lovely excuse to spend time with friends and family. From freshly brewed coffee and homemade pies to delicious pastries, sandwiches, and sweet treats, everything we serve is prepared with care and love.</p>
+                <p>At LaBov, we want everyone who walks through our doors to feel welcome. Whether you're stopping by for your first coffee of the day, grabbing a quick breakfast before work, or enjoying a relaxing afternoon, we're always happy to see you. Our goal is to create a cozy and friendly atmosphere where even the smallest moments become special.</p>
+                <p>We created this website to bring a little piece of LaBov closer to you. Here, you can explore our menu, shop LaBov merchandise online, learn more about our coffee shop, check the weather in Athens, and easily find our location and contact information.</p>
+                <p class="fw-bold">Made with love, served with a smile.</p>
+            </div>
+    </section>
+
+    <!--team members in grid cards-->
+    <section class="mb-5">
+            <h2 class="text-labov text-center mb-4">Meet our Team</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <!--here comes the for loop from the view.py-->
+                {% for member in team %}
+                <div class="col">
+                    <div class="card h-100 text-center">
+                        <img src="{% static member.image %}" class="card-img-top" style="height: 260px; object-fit: cover;" alt="LaBov team member">
+                        <div class="card-body">
+                            <h3 class="card-title fs-4">{{member.name}}</h3>
+                            <p class="fw-bold text-labov">{{member.role}}</p>
+                            <p class="card-text">{{member.text}}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+    </section>
+
+    <!--carousel section-->
+    <section class="mb-5">
+            <h2 class="text-labov text-center mb-4">A small taste from LaBov</h2>
+            <div id="about_carousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner rounded">
+                    <!--same as the grid card-->
+                    {% for photo in photos %}
+                    <div class="carousel-item {% if forloop.first %} active {% endif %}">
+                        <img src="{% static photo.image %}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="{{ photo.alt }}">
+                        <div class="carousel-caption bg-dark bg-opacity-10 rounded p-2">
+                            <h3 class="fs-5">{{photo.title}}</h3>
+                            <p class="mb-0">{{photo.text}}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#about_carousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#about_carousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+    </section>
+</div>
+{% endblock %}
