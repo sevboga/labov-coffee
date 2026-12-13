@@ -1,5 +1,10 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
+from decimal import Decimal
 from .models import Product
+
+#vat for the cart
+VAT_RATE = Decimal('0.24')
 
 #products from the database
 def product_list(request):
@@ -13,3 +18,55 @@ def product_detail(request, product_id):
     return render(request, 'eshop/product_detail.html',{
         'product': product
     })
+
+#cart sesion
+
+#cart page, products in it with totals and subtotal
+def cart(request):
+    cart_items = request.session.get('cart', {})
+    items = []
+    total = Decimal ('0.00')
+    for product in Product.objects.filter(id__in=cart_items.keys()):
+        quantity = cart_items[str(product.id)]
+        subtotal = product.price * quantity
+        total += subtotal
+        items.append({'product': product, 'quantity': quantity, 'subtotal': subtotal})
+    net = (total / (1 + VAT_RATE)).quantize(Decimal('0.01'))
+    vat = total - net
+    return render(request, 'eshop/cart.html',{
+        'items': items,
+        'total': total,
+        'net': net,
+        'vat': vat,
+    })
+
+
+#add to cart
+
+def add_to_cart(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    if request.method == 'POST':
+        cart_items = request.session.get('cart', {})
+        key = str(product.id)
+        in_cart = cart_items.get(key, 0)
+        if in_cart < product.quantity:
+            cart_items[key] = in_cart + 1
+            request.session['cart'] = cart_items
+            messages.success(request, f'{product.name} is added to cart.')
+        else:
+            messages.error(request, f'We are sorry there is no more {product.name} in stock.')
+    return redirect('eshop:cart')
+
+#remove from the cart
+
+def remove_from_cart(request, product_id):
+    if request.method == 'POST':
+        cart_items = request.session.get('cart', {})
+        key = str(product_id)
+        if key in cart_items:
+            cart_items[key] -= 1
+            #when 0 is reached then remove product
+            if cart_items[key] <= 0:
+                del cart_items[key]
+            request.session['cart'] = cart_items
+    return redirect('eshop:cart')

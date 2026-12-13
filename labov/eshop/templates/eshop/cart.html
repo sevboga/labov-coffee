@@ -1,0 +1,62 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Cart{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="text-labov text-center mb-4">Your Cart</h1>
+
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-end">Price</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td class="text-center">
+                            <!--remove item-->
+                            <form action="{% url 'eshop:remove_from_cart' item.product.id %}" method="post" class="d-inline">
+                                <!--input protected for csrf-->
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-secondary me-2" aria-label="Remove one">&minus;</button>
+                            </form>
+                            {{ item.quantity }}
+                            <!--add item-->
+                            <form action="{% url 'eshop:add_to_cart' item.product.id %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-secondary ms-2" aria-label="Add one more">+</button>
+                            </form>
+                        </td>
+                        <td class="text-end">&euro;{{ item.product.price }}</td>
+                        <td class="text-end">&euro;{{ item.subtotal }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!--gross total-->
+        <div class="ms-auto" style="max-width: 320px">
+            <div class="d-flex justify-content-between"><span>Subtotal (excluding VAT)</span><span>&euro;{{ net }}</span></div>
+            <div class="d-flex justify-content-between"><span>VAT 24%</span><span>&euro;{{ vat }}</span></div>
+            <div class="d-flex justify-content-between fw-bold fs-5 border-top mt-2 pt-2"><span>Total</span><span class="menu-price">&euro;{{ total }}</span></div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'eshop:product_list' %}" class="btn btn-sm btn-outline-secondary" aria-label="Continue shopping">Continue shopping</a>
+        </div>
+    {% else %}
+        <p class="text-center">Your cart is empty.</p>
+        <div class="text-center">
+            <a href="{% url 'eshop:product_list' %}" class="btn btn-menu">Go to the E-Shop</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
