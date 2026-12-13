@@ -22,22 +22,24 @@
                     <tr>
                         <td>{{ item.product.name }}</td>
                         <td class="text-center">
-                            <!--remove item-->
-                            <form action="{% url 'eshop:remove_from_cart' item.product.id %}" method="post" class="d-inline">
-                                <!--input protected for csrf-->
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-sm btn-outline-secondary me-2" aria-label="Remove one">&minus;</button>
-                            </form>
-                            <form action="{% url 'eshop:update_cart' item.product.id %}" method="post" class="d-inline">
-                                {% csrf_token %}
-                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity }}"
-                                       class="form-control form-control-sm d-inline-block text-center quantity_input" style="width: 70px;" aria-label="Quantity of {{ item.product.name }}">
-                            </form>
-                            <!--add item-->
-                            <form action="{% url 'eshop:add_to_cart' item.product.id %}" method="post" class="d-inline">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-sm btn-outline-secondary ms-2" aria-label="Add one more">+</button>
-                            </form>
+                            <div class="d-flex justify-content-center align-items-center gap-1">
+                                <!--remove item-->
+                                <form action="{% url 'eshop:remove_from_cart' item.product.id %}" method="post" class="d-inline">
+                                    <!--input protected for csrf-->
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="Remove one">&minus;</button>
+                                </form>
+                                <form action="{% url 'eshop:update_cart' item.product.id %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity }}"
+                                           class="form-control form-control-sm d-inline-block text-center quantity_input" style="width: 50px;" aria-label="Quantity of {{ item.product.name }}">
+                                </form>
+                                <!--add item-->
+                                <form action="{% url 'eshop:add_to_cart' item.product.id %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary " aria-label="Add one more">+</button>
+                                </form>
+                            </div>
                         </td>
                         <td class="text-end">&euro;{{ item.product.price }}</td>
                         <td class="text-end">&euro;{{ item.subtotal }}</td>
@@ -53,10 +55,10 @@
             <div class="d-flex justify-content-between"><span>VAT 24%</span><span>&euro;{{ vat }}</span></div>
             <div class="d-flex justify-content-between fw-bold fs-5 border-top mt-2 pt-2"><span>Total</span><span class="menu-price">&euro;{{ total }}</span></div>
         </div>
-        <div class="d-flex justify-content-between mt-4">
+                <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
             <a href="{% url 'eshop:product_list' %}" class="btn btn-sm btn-outline-secondary" aria-label="Continue shopping">Continue shopping</a>
             {% if user.is_authenticated %}
-                <form action="{% url 'eshop:checkout' %}" method="post">
+                <form action="{% url 'eshop:checkout' %}" method="post" class="d-grid">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-menu">Place order</button>
                 </form>
