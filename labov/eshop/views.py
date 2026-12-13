@@ -70,3 +70,27 @@ def remove_from_cart(request, product_id):
                 del cart_items[key]
             request.session['cart'] = cart_items
     return redirect('eshop:cart')
+
+#efficient number box
+def update_cart(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    if request.method == 'POST':
+        cart_items = request.session.get('cart', {})
+        key = str(product.id)
+        #validation check
+        try:
+            quantity = int(request.POST.get('quantity', 0))
+        except ValueError:
+            messages.error(request, 'Please enter a number.')
+            return redirect('eshop:cart')
+        # if 0 it removes it
+        if quantity == 0:
+            cart_items.pop(key, None)
+        #exceeding the stock
+        elif quantity > product.quantity:
+            cart_items[key] = product.quantity
+            messages.error(request, f'Only {product.quantity} pieces of {product.name} are in stock.')
+        else:
+            cart_items[key] = quantity
+        request.session['cart'] = cart_items
+    return redirect('eshop:cart')

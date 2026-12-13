@@ -28,7 +28,11 @@
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-sm btn-outline-secondary me-2" aria-label="Remove one">&minus;</button>
                             </form>
-                            {{ item.quantity }}
+                            <form action="{% url 'eshop:update_cart' item.product.id %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity }}"
+                                       class="form-control form-control-sm d-inline-block text-center quantity_input" style="width: 70px;" aria-label="Quantity of {{ item.product.name }}">
+                            </form>
                             <!--add item-->
                             <form action="{% url 'eshop:add_to_cart' item.product.id %}" method="post" class="d-inline">
                                 {% csrf_token %}

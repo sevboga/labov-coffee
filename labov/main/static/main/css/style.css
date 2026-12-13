@@ -141,6 +141,32 @@ h1, h2, h3, h4, h5, h6 {
     margin-top: 4px;
 }
 
+/*eshop hover*/
+
+/*lifting card*/
+.product-card{
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.product-card:hover{
+    transform: translateY(-5px);
+    border-color: var(--labov_gold);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+}
+
+/*photo lifting*/
+.product-card .card-img-top{
+    transition: transform 0.3s;
+}
+
+.product-card:hover .card-img-top{
+    transform: scale(1.05);
+}
+
+.product-card{
+    overflow: hidden;
+}
+
 
 /* footer */
 #site-footer {

@@ -1,11 +1,10 @@
 {% extends "main/layout.html" %}
-{% load static %}
 
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block body %}
 <div class="container py-5">
-    <a href="{% url 'eshop:product_list' %}" class="text-decorarion-none">&larr; Back to E-Shop</a>
+    <a href="{% url 'eshop:product_list' %}" class="btn btn-menu btn-sm">&larr; Back to E-Shop</a>
     <div class="row g-5 mt-1 align-items-center">
         <div class="col-md-6">
             {% if product.image %}
@@ -17,7 +16,7 @@
             <p class="menu-price fs-3">&euro;{{ product.price }}</p>
             <p>{{ product.description }}</p>
             {% if product.quantity > 0 %}
-                <p class="text-success"><i class="bi bi-ckeck-circle-fill me-1"></i>In stock</p>
+                <p class="text-success"><i class="bi bi-check-circle-fill me-1"></i>In stock</p>
                 <!--add to the cart-->
                 <form action="{% url 'eshop:add_to_cart' product.id %}" method="POST">
                     {% csrf_token %}

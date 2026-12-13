@@ -52,3 +52,16 @@ document.querySelectorAll(".labov-navbar .nav-link").forEach(link => {
         link.setAttribute("aria-current", "page");
     }
 });
+
+//message toast: appear for 3sec
+document.querySelectorAll(".toast").forEach(toast => {
+    new bootstrap.Toast(toast, {delay: 3000}).show();
+});
+
+//quantity udate
+
+document.querySelectorAll(".quantity_input").forEach(input => {
+    input.addEventListener("change", () => {
+        input.form.submit();
+    });
+});

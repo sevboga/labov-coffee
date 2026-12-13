@@ -69,7 +69,7 @@ def contact(request):
             return redirect('contact')
         # failed validation form
         else:
-            messages.error(request, 'Your message was not sent. Please correct the fields bellow.')
+            messages.error(request, 'Your message was not sent. Please correct the fields.')
     # clear form
     else:
         form = ContactForm()
