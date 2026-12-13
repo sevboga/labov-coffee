@@ -41,14 +41,31 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <!--cart-->
-                <a href="{% url 'eshop:cart' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="Cart">
+                <a href="{% url 'eshop:cart' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="Cart" title="Cart">
                     <i class="bi bi-bag-fill me-1"></i>
                 </a>
+                <!--login/logout-->
+                {% if user.is_authenticated %}
+                    <!--LOGGED IN-->
+                    <a href="{% url 'profile' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="My account" title="My Account">
+                        <i class="bi bi-person-circle"></i>{{ user.name }}
+                    </a>
+                    <form action="{% url 'logout_view' %}" method="POST" class="ms-2 order-lg-5">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-secondary" aria-label="Logout" title="Logout {{ user.username }}">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login_view' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="Login" title="Login">
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                {% endif %}
                 <!--dark/light mode-->
                 <button id="theme_button" class="btn btn-outline-secondary ms-2 order-lg-5"
                         data-light="{% static 'main/img/logo/logo.png' %}"
                         data-dark="{% static 'main/img/logo/logo_dm.png' %}"
-                        type="button">
+                        type="button" aria-label="Change theme" title="Change theme">
                 </button>
                 <!--navbar-->
                 <div class="collapse navbar-collapse" id="mainnav">

@@ -1,0 +1,68 @@
+{% extends "main/layout.html" %}
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+
+{% block title %}My account{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="text-labov mb-4">Hello, {{ user.username }}</h1>
+
+    <div class="row g-5">
+        <!--profile details-->
+        <div class="col-lg-4">
+            <h2 class="fs-4">My details</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-menu">Save</button>
+            </form>
+        </div>
+        <!--dashboard-->
+        <div class="col-lg-8">
+            <!--orders-->
+            <h2 class="fs-4">My orders</h2>
+            {% for order in orders %}
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between">
+                        <span>Order {{ order.id }} - {{ order.created_at|date:"d/m/Y H:i" }}</span>
+                        <strong> {{ order.total }} &euro; </strong>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% for item in order.items.all %}
+                            <li class="list-group-item d-flex align-items-center">
+                                <!--showing product image on the order list-->
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="50" height="50" class="rounded me-3" style="object-fit: cover;">
+                                {% endif %}
+                                <a href="{% url 'eshop:product_detail' item.product.id %}">{{ item.product.name }}</a>
+                                <span class="ms-auto">{{ item.quantity }} x {{ item.price }} &euro;</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% empty %}
+                <p>No orders yet.</p>
+            {% endfor %}
+            <!--rating-->
+            <h2 class="fs-4 mt-4">My ratings</h2>
+            <ul class="list-unstyled">
+                {% for rating in ratings %}
+                    <li><a href="{% url 'eshop:product_detail' rating.product.id %}">{{ rating.product.name }}</a>:{{ rating.stars }} / 5</li>
+                {% empty %}
+                    <li>You have no rated products yet.</li>
+                {% endfor %}
+            </ul>
+            <!--recenlty viewd-->
+            <h2 class="fs-4 mt-4">Recently viewed</h2>
+            <ul class="list-unstyled">
+                {% for view in views %}
+                    <li><a href="{% url 'eshop:product_detail' view.product.id %}">{{ view.product.name }}</a></li>
+                {% empty %}
+                    <li> You have not recently viewed products.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

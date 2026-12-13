@@ -1,7 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from decimal import Decimal
-from .models import Product
+from .models import Product, Order, OrderItem, ProductView
 
 #vat for the cart
 VAT_RATE = Decimal('0.24')
@@ -12,9 +13,13 @@ def product_list(request):
         'products': Product.objects.all()
     })
 
-#wrong id = 404
+#wrong id = 404, visited item is logged
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
+    if request.user.is_authenticated:
+        ProductView(product=product, user=request.user).save()
+    else:
+        ProductView(product=product).save()
     return render(request, 'eshop/product_detail.html',{
         'product': product
     })
@@ -22,7 +27,7 @@ def product_detail(request, product_id):
 #cart sesion
 
 #cart page, products in it with totals and subtotal
-def cart(request):
+def get_cart(request):
     cart_items = request.session.get('cart', {})
     items = []
     total = Decimal ('0.00')
@@ -31,6 +36,11 @@ def cart(request):
         subtotal = product.price * quantity
         total += subtotal
         items.append({'product': product, 'quantity': quantity, 'subtotal': subtotal})
+    return items, total
+
+#products with total and subtotal
+def cart(request):
+    items, total = get_cart(request)
     net = (total / (1 + VAT_RATE)).quantize(Decimal('0.01'))
     vat = total - net
     return render(request, 'eshop/cart.html',{
@@ -39,6 +49,31 @@ def cart(request):
         'net': net,
         'vat': vat,
     })
+
+#chekout
+@login_required
+def checkout(request):
+    if request.method == 'POST':
+        items, total = get_cart(request)
+        if not items:
+            messages.error(request, 'Your cart is empty.')
+            return redirect('eshop:cart')
+        for item in items:
+            if item['quantity'] > item['product'].quantity:
+                messages.error(request, f"Only {item['product'].quantity} pieces of {item['product'].name} are left.")
+                return redirect('eshop:cart')
+        #stock check before reducing it
+        order = Order(user=request.user, total=total)
+        order.save()
+        for item in items:
+            product = item['product']
+            OrderItem(order=order, product=product, quantity=item['quantity'], price=product.price).save()
+            product.quantity -= item['quantity']
+            product.save()
+        request.session['cart'] = {}
+        messages.success(request, f' Thank you! Your order #{order.id} has been placed successfully.')
+        return redirect('profile')
+    return redirect('eshop:cart')
 
 
 #add to cart
@@ -84,7 +119,7 @@ def update_cart(request, product_id):
             messages.error(request, 'Please enter a number.')
             return redirect('eshop:cart')
         # if 0 it removes it
-        if quantity == 0:
+        if quantity <= 0:
             cart_items.pop(key, None)
         #exceeding the stock
         elif quantity > product.quantity:

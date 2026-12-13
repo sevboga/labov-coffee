@@ -6,6 +6,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('', include('main.urls')),
     path('eshop/', include('eshop.urls')),
+    path('', include('register.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
     path('pr_mageiros_is_the_/admin/', admin.site.urls),
 ]
 
