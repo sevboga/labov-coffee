@@ -1,0 +1,20 @@
+{% extends "main/layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<div class="container py-5" style="max-width: 600px;">
+    <a href="{% url 'staff:dashboard' %}" class="btn btn-menu btn-sm mb-3">&larr; Back</a>
+    <h1 class="text-labov mb-4">{{ title|capfirst }}</h1>
+    <!--enctype used to upload photos-->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        {% if role_form %}
+            {{ role_form|crispy }}
+        {% endif %}
+        <button type="submit" class="btn btn-menu">Save</button>
+    </form>
+</div>
+{% endblock %}

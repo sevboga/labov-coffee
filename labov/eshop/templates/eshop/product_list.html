@@ -7,7 +7,49 @@
 <div class="container py-5">
     <h1 class="text-labov text-center mb-5">LaBov E-Shop</h1>
     <p class="lead text-center mb-5">Take a little piece of LaBov home with you.</p>
-
+    <!--search filters-->
+    <div class="text-center mb-2">
+        <!--browsing category-->
+        <a href="{% url 'eshop:product_list' %}" class="btn btn-sm m-1 {% if not category %}btn-menu{% else %}btn-outline-secondary{% endif %}">All</a>
+        {% for cat in categories %}
+            <a href="{% url 'eshop:product_list' %}?category={{ cat.id }}" class="btn btn-sm m-1 {% if category == cat.id|stringformat:'s' %}btn-menu{% else %}btn-outline-secondary{% endif %}">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+    <!--from chosen category we have the subcategories-->
+    {% for cat in categories %}
+        {% if category == cat.id|stringformat:'s' %}
+            <div class="text-center mb-2">
+                {% for sub in cat.subcategory.all %}
+                    <a href="{% url 'eshop:product_list' %}?category={{ cat.id }}&subcategory={{ sub.id }}" class="btn btn-sm m-1 {% if subcategory == sub.id|stringformat:'s' %}btn-menu{% else %}btn-outline-secondary{% endif %}">{{ sub.name }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endfor %}
+    <!--search filters with the category from before-->
+     <form method="get" action="{% url 'eshop:product_list' %}" class="row g-2 my-4 justify-content-center">
+        <input type="hidden" name="category" value="{{ category }}">
+        <input type="hidden" name="subcategory" value="{{ subcategory }}">
+        <div class="col-12 col-md-4">
+            <input type="search" name="q" value="{{ search }}" class="form-control" placeholder="Search products" aria-label="Search products">
+        </div>
+        <div class="col-12 col-md-2">
+            <select name="color" class="form-select" aria-label="Colour">
+                <option value="">All colours</option>
+                {% for c in colors %}
+                    <option value="{{ c }}" {% if c == color %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <input type="number" name="min_price" value="{{ min_price }}" min="0" class="form-control" placeholder="Min &euro;" aria-label="Minimum price">
+        </div>
+        <div class="col-6 col-md-2">
+            <input type="number" name="max_price" value="{{ max_price }}" min="0" class="form-control" placeholder="Max &euro;" aria-label="Maximum price">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+            <button type="submit" class="btn btn-menu"><i class="bi bi-search me-1"></i>Search</button>
+        </div>
+    </form>
     <!--products in cards-->
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         {%  for product in products  %}

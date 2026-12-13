@@ -2,15 +2,50 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from decimal import Decimal
-from .models import Product, Order, OrderItem, ProductView
+from django.db.models import Q
+from .models import Product, Order, OrderItem, ProductView, Category, SearchQuery
 
 #vat for the cart
 VAT_RATE = Decimal('0.24')
 
-#products from the database
+#products from the database with search and filters
 def product_list(request):
+    products = Product.objects.all()
+    search = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '')
+    subcategory = request.GET.get('subcategory', '')
+    color = request.GET.get('color', '')
+    min_price = request.GET.get('min_price', '')
+    max_price = request.GET.get('max_price', '')
+    #name search and description + keeping the search
+    if search:
+        products = products.filter(Q(name__icontains=search) | Q(description__icontains=search))
+        if request.user.is_authenticated:
+            SearchQuery(terms=search, user=request.user).save()
+        else:
+            SearchQuery(terms=search).save()
+    #ingoring the anything as an input except numbers
+    if category.isdigit():
+        products = products.filter(subcategory__category_id=category)
+    if subcategory.isdigit():
+        products = products.filter(subcategory_id=subcategory)
+    if color:
+        products = products.filter(color=color)
+    if min_price.isdigit():
+        products = products.filter(price__gte=min_price)
+    if max_price.isdigit():
+        products = products.filter(price__lte=max_price)
+
     return render(request, 'eshop/product_list.html', {
-        'products': Product.objects.all()
+        'products': products,
+        'categories': Category.objects.all(),
+        'colors': Product.objects.exclude(color='').values_list('color', flat=True).distinct().order_by('color'),
+        'search': search,
+        'category': category,
+        'subcategory': subcategory,
+        'color': color,
+        'min_price': min_price,
+        'max_price': max_price,
     })
 
 #wrong id = 404, visited item is logged

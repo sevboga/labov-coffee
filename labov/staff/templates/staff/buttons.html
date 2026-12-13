@@ -1,0 +1,9 @@
+<!--here are the edit and delete buttons. i added them here to avoid repetition-->
+<a href="{% url 'staff:edit_item' kind item.id %}" class="btn btn-sm btn-outline-secondary" aria-label="Edit {{ item }}" title="Edit"><i class="bi bi-pencil"></i></a>
+<!--permission check-->
+{% if perms.eshop.delete_product %}
+    <form action="{% url 'staff:delete_item' kind item.id %}" method="post" class="d-inline" onsubmit="return confirm('Delete {{ item }}?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete {{ item }}" title="Delete"><i class="bi bi-trash"></i></button>
+    </form>
+{% endif %}

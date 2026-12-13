@@ -46,6 +46,12 @@
                 </a>
                 <!--login/logout-->
                 {% if user.is_authenticated %}
+                    <!--manage panel gear-->
+                    {% if perms.eshop.view_product %}
+                        <a href="{% url 'staff:dashboard' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="Manage Panel" title="Manage Panel">
+                            <i class="bi bi-gear-fill"></i>
+                        </a>
+                    {% endif %}
                     <!--LOGGED IN-->
                     <a href="{% url 'profile' %}" class="btn btn-outline-secondary ms-2 order-lg-5" aria-label="My account" title="My Account">
                         <i class="bi bi-person-circle"></i>{{ user.name }}

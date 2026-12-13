@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'main',
     'eshop',
     'register',
+    'staff',
     'crispy_forms',
     'crispy_bootstrap5',
     'django.contrib.admin',
