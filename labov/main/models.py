@@ -1,6 +1,5 @@
 from django.db import models
 from django.core.validators import MinLengthValidator
-from django.shortcuts import render
 
 
 # incoming message from the contact page | validations (min, max characters and email check) are done here
@@ -21,6 +20,8 @@ class MenuCategory(models.Model):
     name = models.CharField(max_length=50)
     icon = models.CharField(max_length=50, blank=True)
     notes = models.TextField(max_length=200, blank=True)
+    class Meta:
+        verbose_name_plural = "menu categories"
 
     def __str__(self):
         return self.name
@@ -37,10 +38,3 @@ class MenuItem(models.Model):
 
     def __str__(self):
         return f"{self.name}: {self.category}"
-
-# the categories are taken from the database following with their items and they are sent to the temolate
-def menu(request):
-    return render(request, 'main/menu.html', {
-        'categories': MenuCategory.objects.all(),
-    })
-

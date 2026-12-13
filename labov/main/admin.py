@@ -3,7 +3,7 @@ from .models import ContactMessage, MenuCategory, MenuItem
 
 #contact messages visible to admin
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_dispay = ['name', 'email', 'subject', 'created_at']
+    list_display = ['name', 'email', 'subject', 'created_at']
 
 admin.site.register(ContactMessage, ContactMessageAdmin)
 

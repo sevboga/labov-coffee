@@ -1,28 +1,73 @@
-from eshop.models import Product
+from eshop.models import Category, SubCategory, Product
 
-#like load_menu used once
-#the photos are media/img/eshop/
+#used only it once creates the categories
+#their photos must already are in media/img/eshop/
 
-# product: (name, description, price, quantity, photo file name)
-products = [
-    ("LaBov T-shirt, black", "100% cotton t-shirt with the LaBov logo.", 18.00, 15, "01-black-tshirt.jpg"),
-    ("LaBov T-shirt, white", "100% cotton t-shirt with the LaBov logo.", 18.00, 15, "02-white-tshirt.jpg"),
-    ("LaBov T-shirt, green", "100% cotton t-shirt with the LaBov logo.", 18.00, 10, "03-green-tshirt.jpg"),
-    ("LaBov T-shirt, beige", "100% cotton t-shirt with the LaBov logo.", 18.00, 0, "04-beige-tshirt.jpg"),
-    ("LaBov Hoodie, grey", "Warm cotton hoodie with a front pocket and the LaBov logo.", 35.00, 8, "05-grey-hoodie.jpg"),
-    ("LaBov Polo shirt, white", "Cotton polo shirt with a small LaBov logo on the chest.", 25.00, 10, "06-white-polo-shirt.jpg"),
-    ("LaBov Sweatshirt, black", "Crew-neck cotton sweatshirt with the LaBov logo.", 30.00, 8, "07-black-sweatshirt.jpg"),
-    ("LaBov Bottle, stainless steel", "Stainless steel bottle with the LaBov logo, 500 ml.", 15.00, 12, "08-stainless-steel-bottle.jpg"),
-    ("LaBov Bottle, white", "Insulated bottle with the LaBov logo, 500 ml.", 16.00, 12, "09-white-bottle.jpg"),
-    ("LaBov Bottle, black", "Insulated bottle with the LaBov logo, 500 ml.", 16.00, 12, "10-black-bottle.jpg"),
-]
-
-# run once: if there are already products, do nothing
-if Product.objects.exists():
-    print("The products are already loaded, nothing was added.")
+if Category.objects.exists():
+    print("The categories are already loaded, nothing was added.")
 else:
-    for name, description, price, quantity, photo in products:
-        product = Product(name=name, description=description, price=price,
-                          quantity=quantity, image="img/eshop/" + photo)
+    #categories
+    clothing = Category(name="Clothing")
+    clothing.save()
+    drinkware = Category(name="Drinkware")
+    drinkware.save()
+    accessories = Category(name="Accessories")
+    accessories.save()
+
+    #sub-categories
+    tshirts = SubCategory(category=clothing, name="T-shirts")
+    tshirts.save()
+    hoodies = SubCategory(category=clothing, name="Hoodies & Jackets")
+    hoodies.save()
+    sweatshirts = SubCategory(category=clothing, name="Sweatshirts")
+    sweatshirts.save()
+    polos = SubCategory(category=clothing, name="Polo shirts")
+    polos.save()
+    bottles = SubCategory(category=drinkware, name="Bottles")
+    bottles.save()
+    cups = SubCategory(category=drinkware, name="Cups")
+    cups.save()
+    keychains = SubCategory(category=accessories, name="Keychains")
+    keychains.save()
+
+    #the 10 products already in the database: (name, sub-category, color)
+    existing = [
+        ("LaBov T-shirt, black", tshirts, "Black"),
+        ("LaBov T-shirt, white", tshirts, "White"),
+        ("LaBov T-shirt, green", tshirts, "Green"),
+        ("LaBov T-shirt, beige", tshirts, "Beige"),
+        ("LaBov Hoodie, grey", hoodies, "Grey"),
+        ("LaBov Polo shirt, white", polos, "White"),
+        ("LaBov Sweatshirt, black", sweatshirts, "Black"),
+        ("LaBov Bottle, stainless steel", bottles, "Silver"),
+        ("LaBov Bottle, white", bottles, "White"),
+        ("LaBov Bottle, black", bottles, "Black"),
+    ]
+    for name, subcategory, color in existing:
+        product = Product.objects.get(name=name)
+        product.subcategory = subcategory
+        product.color = color
         product.save()
-    print(f"Done: {Product.objects.count()} products added.")
+
+    #the 13 new products: (sub-category, name, description, price, quantity, color, photo)
+    new = [
+        (hoodies, "LaBov Hoodie, green", "Warm cotton hoodie with a front pocket and the LaBov logo.", 35.00, 8, "Green", "11-green-hoodie.jpg"),
+        (hoodies, "LaBov Hoodie, white", "Warm cotton hoodie with a front pocket and the LaBov logo.", 35.00, 8, "White", "12-white-hoodie.jpg"),
+        (polos, "LaBov Polo shirt, black", "Cotton polo shirt with a small LaBov logo on the chest.", 25.00, 10, "Black", "13-black-polo-shirt.jpg"),
+        (polos, "LaBov Polo shirt, green", "Cotton polo shirt with a small LaBov logo on the chest.", 25.00, 10, "Green", "14-green-polo-shirt.jpg"),
+        (hoodies, "LaBov Zip jacket, black", "Zip-up hooded jacket with the LaBov logo.", 40.00, 6, "Black", "15-black-jacket.jpg"),
+        (hoodies, "LaBov Zip jacket, white", "Zip-up hooded jacket with the LaBov logo.", 40.00, 6, "White", "16-white-jacket.jpg"),
+        (sweatshirts, "LaBov Sweatshirt, green", "Crew-neck cotton sweatshirt with the LaBov logo.", 30.00, 8, "Green", "17-green-sweatshirt.jpg"),
+        (sweatshirts, "LaBov Sweatshirt, white", "Crew-neck cotton sweatshirt with the LaBov logo.", 30.00, 8, "White", "18-white-sweatshirt.jpg"),
+        (bottles, "LaBov Bottle, cream", "Insulated bottle with the LaBov logo, 500 ml.", 16.00, 12, "Cream", "19-cream-bottle.jpg"),
+        (cups, "LaBov Tumbler, black", "Insulated travel tumbler for your coffee on the go, 500 ml.", 18.00, 15, "Black", "20-black-tumbler.jpg"),
+        (keychains, "LaBov Keychain, black round", "Round keychain with the LaBov logo.", 4.00, 30, "Black", "21-black-keychain.jpg"),
+        (keychains, "LaBov Keychain, leather", "Brown leather keychain with the LaBov logo.", 6.00, 20, "Brown", "22-leather-keychain.jpg"),
+        (keychains, "LaBov Keychain, green", "Green rubber keychain with the LaBov logo.", 4.00, 30, "Green", "23-green-keychain.jpg"),
+    ]
+    for subcategory, name, description, price, quantity, color, photo in new:
+        product = Product(subcategory=subcategory, name=name, description=description, price=price,
+                          quantity=quantity, color=color, image="img/eshop/" + photo)
+        product.save()
+
+    print(f"Done: {Category.objects.count()} categories, {SubCategory.objects.count()} sub-categories, {Product.objects.count()} products.")
