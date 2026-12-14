@@ -7,6 +7,12 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ['name', 'subcategory', 'description', 'price', 'color', 'quantity', 'image']
+    #image size restriction
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if image and image.size > 2 * 1024 * 1024:
+            raise forms.ValidationError("Image too large. The photo must be smaller than 2MB.")
+        return image
 
 class CategoryForm(forms.ModelForm):
     class Meta:

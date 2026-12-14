@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.validators import MinValueValidator
 
 #main category
 class Category(models.Model):
@@ -25,7 +26,7 @@ class Product(models.Model):
     subcategory = models.ForeignKey(SubCategory, on_delete = models.CASCADE, related_name = 'products', null=True, blank=True)
     name = models.CharField(max_length = 100)
     description = models.TextField(blank=True)
-    price = models.DecimalField(max_digits=6, decimal_places=2)
+    price = models.DecimalField(max_digits=6, decimal_places=2, validators=[MinValueValidator(0.01)])
     color = models.CharField(max_length = 20, blank = True)
     #stock
     quantity = models.PositiveIntegerField(default = 0)

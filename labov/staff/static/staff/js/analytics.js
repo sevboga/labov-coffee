@@ -29,3 +29,11 @@ form.addEventListener("submit", event => {
     load_data();
 });
 load_data();
+
+//date validation, the date to cannot be before the from
+document.querySelector("#start").addEventListener("change", event => {
+    document.querySelector("#end").min = event.target.value;
+});
+document.querySelector("#end").addEventListener("change", event => {
+    document.querySelector("#start").max = event.target.value;
+});

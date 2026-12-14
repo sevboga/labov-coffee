@@ -124,6 +124,9 @@ def analytics_data(request):
         end = parse_date(request.GET.get('end', ''))
     except ValueError:
         start = end = None
+    #if dates are inserted in oposite then its swapped
+    if start and end and start > end:
+        start, end = end, start
     category = request.GET.get('category', '')
     if start:
         items = items.filter(order__created_at__date__gte=start)

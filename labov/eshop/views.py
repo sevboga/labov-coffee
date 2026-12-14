@@ -18,6 +18,10 @@ def product_list(request):
     color = request.GET.get('color', '')
     min_price = request.GET.get('min_price', '')
     max_price = request.GET.get('max_price', '')
+    #swapping prices if max is in min and min is in max then swap min in max
+    if min_price.isdigit() and max_price.isdigit() and int(min_price) > int(max_price):
+        min_price, max_price = max_price, min_price
+
     #name search and description + keeping the search
     if search:
         products = products.filter(Q(name__icontains=search) | Q(description__icontains=search))
