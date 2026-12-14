@@ -1,0 +1,59 @@
+{% extends "main/layout.html" %}
+{% load static %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="{% static 'staff/js/analytics.js' %}" defer></script>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <a href="{% url 'staff:dashboard' %}" class="btn btn-menu btn-sm mb-3">&larr; Back</a>
+    <h1 class="text-labov mb-4">Analytics</h1>
+    <!--filters-->
+    <form id="analytics_form" class="row g-2 mb-4" data-url="{% url 'staff:analytics_data' %}">
+        <div class="col-6 col-md-3">
+            <label for="start" class="form-label">From</label>
+            <input type="date" id="start" name="start" class="form-control">
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="end" class="form-label">To</label>
+            <input type="date" id="end" name="end" class="form-control">
+        </div>
+        <div class="col-12 col-md-3">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="category" class="form-select">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-md-3 d-grid align-items-end">
+            <button type="submit" class="btn btn-menu">Show</button>
+        </div>
+    </form>
+
+    <!--charts-->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <h2 class="fs-5">5 best selling products</h2>
+            <canvas id="selling_chart" aria-label="Best selling products" role="img"></canvas>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fs-5">5 Highest rated products</h2>
+            <canvas id="rated_chart" aria-label="Highest rated products" role="img"></canvas>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fs-5">Views per category</h2>
+            <canvas id="views_chart" aria-label="Views per category" role="img"></canvas>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="fs-5">Products with no sales at all</h2>
+            <p id="no_sales_list"></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

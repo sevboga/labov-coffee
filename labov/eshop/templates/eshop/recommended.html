@@ -1,0 +1,18 @@
+{% if recommended %}
+    <h2 class="fs-4 mt-5 mb-3">We think you will also like</h2>
+    <div class="row row-cols-2 row-cols-md-3 g-3">
+         {% for item in recommended %}
+            <div class="col">
+                <div class="card text-center product-card">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="card-img-top" style="height: 160px; object-fit: cover;" alt="{{item.name}}">
+                    {% endif %}
+                    <div class="card-body">
+                        <a href="{% url 'eshop:product_detail' item.id %}" class="stretched-link">{{ item.name }}</a>
+                        <p class="card-text small">&euro;{{ item.price }}</p>
+                    </div>
+                </div>
+            </div>
+         {% endfor %}
+    </div>
+{% endif %}

@@ -3,11 +3,12 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
-from django.http import Http404
-
-from eshop.models import Product, Category, SubCategory
+from django.http import Http404, JsonResponse
+from eshop.models import Product, Category, SubCategory, OrderItem, ProductView
 from register.forms import RegisterForm, ProfileForm
 from .forms import ProductForm, CategoryForm, SubCategoryForm, RoleForm
+from django.db.models import Count, Sum, Avg
+from django.utils.dateparse import parse_date
 
 #the kind that can be maaged
 KINDS = {
@@ -99,3 +100,52 @@ def delete_user(request, user_id):
             account.delete()
             messages.success(request, f'{account.username} has been deleted.')
     return redirect('staff:dashboard')
+
+#analytics page, visible in admins
+@login_required
+def analytics(request):
+    check(request, 'auth.change_user')
+    return render(request, 'staff/analytics.html', {
+        'categories': Category.objects.all(),
+    })
+
+
+#statistics for charts the calculation is done by the database
+@login_required
+def analytics_data(request):
+    check(request, 'auth.change_user')
+    items = OrderItem.objects.all()
+    views = ProductView.objects.all()
+    products = Product.objects.all()
+    # date to date filters and category
+    #validation (like update_cart)
+    try:
+        start = parse_date(request.GET.get('start', ''))
+        end = parse_date(request.GET.get('end', ''))
+    except ValueError:
+        start = end = None
+    category = request.GET.get('category', '')
+    if start:
+        items = items.filter(order__created_at__date__gte=start)
+        views = views.filter(viewed_at__date__gte=start)
+    if end:
+        items = items.filter(order__created_at__date__lte=end)
+        views = views.filter(viewed_at__date__lte=end)
+    if category.isdigit():
+        items = items.filter(product__subcategory__category_id=category)
+        views = views.filter(product__subcategory__category_id=category)
+        products = products.filter(subcategory__category_id=category)
+    # 5 best sold products
+    best_selling = items.values('product__name').annotate(sold=Sum('quantity')).order_by('-sold')[:5]
+    # 5 high rated
+    top_rated = products.annotate(average=Avg('ratings__stars')).filter(average__isnull=False).order_by('-average')[:5]
+    #category views
+    viewed = views.values('product__subcategory__category__name').annotate(total=Count('id')).order_by('-total')
+    #not sold product
+    no_sales = products.exclude(id__in=items.values('product_id'))
+    return JsonResponse({
+        'best_selling': list(best_selling),
+        'top_rated': [{'name': p.name, 'average': p.average} for p in top_rated],
+        'viewed': list(viewed),
+        'no_sales': [p.name for p in no_sales],
+    })

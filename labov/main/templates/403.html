@@ -1,0 +1,15 @@
+{% extends "main/layout.html" %}
+
+{% block title %} Access Denied {% endblock %}
+
+{% block body %}
+    <div class="container py-5 text-center d-flex flex-column justify-content-center" style="min-height: 60vh;">
+            <i class="bi bi-shield-lock-fill display-1 text-gold"></i>
+            <h1 class="display-1 fw-bold text-labov mb-0">403</h1>
+            <p class="fs-4 fw-bold mb-2">Sorry, you do not have access to this page.</p>
+            <p class="lead text-body-secondary mb-4">This area is only for LaBov staff.</p>
+            <div>
+                <a href="{% url 'home' %}" class="btn btn-menu">Back to Home</a>
+            </div>
+    </div>
+{% endblock %}

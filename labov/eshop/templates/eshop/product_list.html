@@ -20,7 +20,7 @@
         {% if category == cat.id|stringformat:'s' %}
             <div class="text-center mb-2">
                 {% for sub in cat.subcategory.all %}
-                    <a href="{% url 'eshop:product_list' %}?category={{ cat.id }}&subcategory={{ sub.id }}" class="btn btn-sm m-1 {% if subcategory == sub.id|stringformat:'s' %}btn-menu{% else %}btn-outline-secondary{% endif %}">{{ sub.name }}</a>
+                    <a href="{% url 'eshop:product_list' %}?category={{ cat.id }}&amp;subcategory={{ sub.id }}" class="btn btn-sm m-1 {% if subcategory == sub.id|stringformat:'s' %}btn-menu{% else %}btn-outline-secondary{% endif %}">{{ sub.name }}</a>
                 {% endfor %}
             </div>
         {% endif %}

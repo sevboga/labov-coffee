@@ -1,9 +1,11 @@
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
+from eshop.views import  recommend
 from .forms import RegisterForm, ProfileForm
 
 #new registration
@@ -32,6 +34,11 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f"Welcome back {user.username}!")
+            #redirect the user to the page he was looking
+            next_url = request.POST.get('next','')
+            #this was used in order to avoid malicious perform open redirect attacks -- from outer source
+            if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+                return redirect(next_url)
             return redirect('home')
     else:
         form = AuthenticationForm()
@@ -62,6 +69,7 @@ def profile(request):
         "orders": request.user.orders.all().order_by('-created_at'),
         "ratings": request.user.ratings.all().order_by('-created_at'),
         "views": request.user.product_views.all().order_by('-viewed_at')[:5],
+        "recommended": recommend(request.user),
     })
 
 #password change

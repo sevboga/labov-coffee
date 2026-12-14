@@ -2,8 +2,9 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from decimal import Decimal
-from django.db.models import Q
-from .models import Product, Order, OrderItem, ProductView, Category, SearchQuery
+from django.db.models import Q, Avg, Count
+from django.http import JsonResponse
+from .models import Product, Order, OrderItem, ProductView, Category, SearchQuery,Rating
 
 #vat for the cart
 VAT_RATE = Decimal('0.24')
@@ -48,16 +49,59 @@ def product_list(request):
         'max_price': max_price,
     })
 
-#wrong id = 404, visited item is logged
+#wrong id = 404 and every visit to the product is logged
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
+    my_rating = None
     if request.user.is_authenticated:
         ProductView(product=product, user=request.user).save()
+        my_rating = Rating.objects.filter(product=product, user=request.user).first()
     else:
         ProductView(product=product).save()
     return render(request, 'eshop/product_detail.html',{
-        'product': product
+        'product': product,
+        'rating': product.ratings.aggregate(average=Avg('stars'), count=Count('id')),
+        'my_rating': my_rating,
+        'recommended':recommend(request.user, product)
     })
+
+#rating with js & errors, only from registered users
+def rate_product(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Please log in to rate.'}, status=403)
+    #to avoid get or delete methods
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST only.'}, status=405)
+    stars = request.POST.get('stars', '')
+    # only from 1 to 5 stars
+    if stars not in ['1', '2', '3', '4', '5']:
+        return JsonResponse({'error': 'Choose 1 to 5 stars.'}, status=400)
+
+    # 1 rating per 1 user
+    Rating.objects.update_or_create(user=request.user, product=product, defaults={'stars': int(stars)})
+    rating = product.ratings.aggregate(average=Avg('stars'), count=Count('id'))
+    return JsonResponse({'stars': int(stars), 'average': round(rating['average'], 1), 'count': rating['count']})
+
+#recommendation
+def recommend(user, product=None, limit=3):
+    products = Product.objects.filter(quantity__gt=0)
+    if product:
+        products = products.exclude(id=product.id)
+    #subcategories recommendation
+    subcategories = []
+    if product:
+        subcategories.append(product.subcategory_id)
+    if user.is_authenticated:
+        subcategories += list(user.product_views.values_list('product__subcategory', flat=True))
+        subcategories += list(user.ratings.filter(stars__gte=4).values_list('product__subcategory', flat=True))
+        for search in user.searches.order_by('-searched_at')[:3]:
+            subcategories += list(Product.objects.filter(name__icontains=search.terms).values_list('subcategory', flat=True))
+    liked = products.filter(subcategory__in=subcategories)
+    if liked.exists():
+        products = liked
+    #most viewed here
+    return products.annotate(times_viewed=Count('views')).order_by('-times_viewed')[:limit]
 
 #cart sesion
 
