@@ -1,0 +1,1420 @@
+[
+{
+  "model": "main.menucategory",
+  "pk": 1,
+  "fields": {
+    "name": "Coffees",
+    "icon": "bi-cup-hot-fill",
+    "notes": "Prices are single / double. Every coffee is served with a glass of water."
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 2,
+  "fields": {
+    "name": "Drinks",
+    "icon": "bi-cup-straw",
+    "notes": ""
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 3,
+  "fields": {
+    "name": "Extras for coffee & drinks",
+    "icon": "bi-plus-circle-fill",
+    "notes": "Added to the price of your coffee or drink."
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 4,
+  "fields": {
+    "name": "Pies & Pastries",
+    "icon": "bi-basket2-fill",
+    "notes": ""
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 5,
+  "fields": {
+    "name": "Sandwiches",
+    "icon": "bi-egg-fried",
+    "notes": "Baguette: \"Gabazin\" or multigrain. Extra ham, turkey or salami +€0.30, egg +€0.50."
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 6,
+  "fields": {
+    "name": "Salads",
+    "icon": "bi-flower1",
+    "notes": "Also available: handmade cereal bars, koulouria, breadsticks and dunking biscuits."
+  }
+},
+{
+  "model": "main.menucategory",
+  "pk": 7,
+  "fields": {
+    "name": "Savory Crepe Fillings",
+    "icon": "bi-plus-circle-fill",
+    "notes": "We can also make sandwiches with these ingredients, on a bread of your choice."
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Freddo espresso",
+    "description": "",
+    "price": "2.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Freddo cappuccino",
+    "description": "",
+    "price": "2.40",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Freddo cappuccino, flavored",
+    "description": "",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 4,
+  "fields": {
+    "category": 1,
+    "name": "Espresso / lungo",
+    "description": "",
+    "price": "1.40",
+    "price_double": "1.50"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 5,
+  "fields": {
+    "category": 1,
+    "name": "Espresso macchiato",
+    "description": "",
+    "price": "1.40",
+    "price_double": "1.60"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 6,
+  "fields": {
+    "category": 1,
+    "name": "Cappuccino",
+    "description": "Espresso with milk foam",
+    "price": "1.60",
+    "price_double": "2.20"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 7,
+  "fields": {
+    "category": 1,
+    "name": "Cappuccino with whipped cream",
+    "description": "Espresso with whipped cream",
+    "price": "1.70",
+    "price_double": "2.40"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 8,
+  "fields": {
+    "category": 1,
+    "name": "Greek coffee",
+    "description": "",
+    "price": "1.60",
+    "price_double": "2.20"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 9,
+  "fields": {
+    "category": 1,
+    "name": "French (filter) coffee",
+    "description": "",
+    "price": "1.60",
+    "price_double": "2.20"
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 10,
+  "fields": {
+    "category": 1,
+    "name": "Nescafé / frappé",
+    "description": "",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 11,
+  "fields": {
+    "category": 1,
+    "name": "Nescafé latte / frappé latte",
+    "description": "",
+    "price": "2.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 12,
+  "fields": {
+    "category": 1,
+    "name": "Frappé with ice cream",
+    "description": "",
+    "price": "3.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 13,
+  "fields": {
+    "category": 2,
+    "name": "Tea \"La Vie en Rose\"",
+    "description": "Large variety, prices start from",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 14,
+  "fields": {
+    "category": 2,
+    "name": "Chamomile",
+    "description": "",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 15,
+  "fields": {
+    "category": 2,
+    "name": "Fresh orange juice",
+    "description": "400 ml",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 16,
+  "fields": {
+    "category": 2,
+    "name": "Smoothies",
+    "description": "400 ml",
+    "price": "3.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 17,
+  "fields": {
+    "category": 2,
+    "name": "Strawberry granita",
+    "description": "",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 18,
+  "fields": {
+    "category": 2,
+    "name": "Watermelon granita",
+    "description": "",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 19,
+  "fields": {
+    "category": 2,
+    "name": "Freddoccino",
+    "description": "",
+    "price": "3.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 20,
+  "fields": {
+    "category": 2,
+    "name": "Hot chocolate",
+    "description": "",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 21,
+  "fields": {
+    "category": 2,
+    "name": "Cold chocolate",
+    "description": "",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 22,
+  "fields": {
+    "category": 3,
+    "name": "Whipped cream",
+    "description": "",
+    "price": "0.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 23,
+  "fields": {
+    "category": 3,
+    "name": "Baileys",
+    "description": "",
+    "price": "1.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 24,
+  "fields": {
+    "category": 3,
+    "name": "Ice cream",
+    "description": "",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 25,
+  "fields": {
+    "category": 3,
+    "name": "Extra espresso shot",
+    "description": "",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 26,
+  "fields": {
+    "category": 4,
+    "name": "Patsavouropita, extra 4 cheeses",
+    "description": "",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 27,
+  "fields": {
+    "category": 4,
+    "name": "Patsavouropita, spinach & cheese",
+    "description": "",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 28,
+  "fields": {
+    "category": 4,
+    "name": "Cheese pie, extra, half-moon",
+    "description": "",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 29,
+  "fields": {
+    "category": 4,
+    "name": "Naxos graviera cheese pie",
+    "description": "",
+    "price": "2.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 30,
+  "fields": {
+    "category": 4,
+    "name": "Ioannina-style cheese pie",
+    "description": "",
+    "price": "2.60",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 31,
+  "fields": {
+    "category": 4,
+    "name": "Chicken pie",
+    "description": "",
+    "price": "3.20",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 32,
+  "fields": {
+    "category": 4,
+    "name": "Ham & cheese pie, pressed",
+    "description": "",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 33,
+  "fields": {
+    "category": 4,
+    "name": "Sausage pie with sauce & cheese",
+    "description": "",
+    "price": "2.60",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 34,
+  "fields": {
+    "category": 4,
+    "name": "Croissant, ham & cheese special",
+    "description": "",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 35,
+  "fields": {
+    "category": 4,
+    "name": "Croissant, giant praline",
+    "description": "",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 36,
+  "fields": {
+    "category": 4,
+    "name": "French chocolate croissant",
+    "description": "",
+    "price": "1.60",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 37,
+  "fields": {
+    "category": 4,
+    "name": "French butter croissant",
+    "description": "",
+    "price": "1.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 38,
+  "fields": {
+    "category": 4,
+    "name": "Multigrain koulouri with anthotyro cheese",
+    "description": "",
+    "price": "1.90",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 39,
+  "fields": {
+    "category": 4,
+    "name": "Flogera (pastry roll) with Philadelphia",
+    "description": "",
+    "price": "1.90",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 40,
+  "fields": {
+    "category": 4,
+    "name": "Bougatsa, Thessaloniki style",
+    "description": "",
+    "price": "1.60",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 41,
+  "fields": {
+    "category": 4,
+    "name": "Kasseri pie",
+    "description": "",
+    "price": "1.70",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 42,
+  "fields": {
+    "category": 4,
+    "name": "Burger (bifteki) pie",
+    "description": "",
+    "price": "2.40",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 43,
+  "fields": {
+    "category": 4,
+    "name": "Pizza",
+    "description": "",
+    "price": "2.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 44,
+  "fields": {
+    "category": 5,
+    "name": "Baguette",
+    "description": "Ham, gouda cheese, tomato, iceberg",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 45,
+  "fields": {
+    "category": 5,
+    "name": "Baguette",
+    "description": "Gouda cheese, roast turkey, tomato, iceberg",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 46,
+  "fields": {
+    "category": 5,
+    "name": "Baguette",
+    "description": "Feta, olive paste, tomato, iceberg",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 47,
+  "fields": {
+    "category": 5,
+    "name": "Baguette",
+    "description": "Air-dried salami, gouda cheese, tomato, iceberg, mayonnaise",
+    "price": "2.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 48,
+  "fields": {
+    "category": 5,
+    "name": "Baguette",
+    "description": "Fresh chicken, parmesan, sauce, tomato, iceberg",
+    "price": "3.40",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 49,
+  "fields": {
+    "category": 5,
+    "name": "Dinkel bread sandwich",
+    "description": "Philadelphia, smoked turkey, iceberg",
+    "price": "2.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 50,
+  "fields": {
+    "category": 5,
+    "name": "Arabic pita",
+    "description": "Turkey, Philadelphia cheese, iceberg",
+    "price": "3.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 51,
+  "fields": {
+    "category": 5,
+    "name": "Arabic pita",
+    "description": "Fresh roast chicken, sauce, edam cheese, iceberg, tomato",
+    "price": "3.40",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 52,
+  "fields": {
+    "category": 5,
+    "name": "Brioche, large",
+    "description": "Tuna, egg, homemade mayonnaise, iceberg",
+    "price": "3.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 53,
+  "fields": {
+    "category": 5,
+    "name": "Brioche, small",
+    "description": "Ham, cheese, sauce",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 54,
+  "fields": {
+    "category": 5,
+    "name": "Brioche, small",
+    "description": "Turkey, Philadelphia cheese",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 55,
+  "fields": {
+    "category": 5,
+    "name": "Brioche, small",
+    "description": "Tuna, egg, sauce, iceberg",
+    "price": "1.80",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 56,
+  "fields": {
+    "category": 5,
+    "name": "Toast, whole wheat or white",
+    "description": "Ham & cheese / turkey & cheese",
+    "price": "1.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 57,
+  "fields": {
+    "category": 6,
+    "name": "Caesar's",
+    "description": "French lettuce, chicken, parmesan, croutons, olive oil, vinegar or Caesar's sauce, corn",
+    "price": "4.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 58,
+  "fields": {
+    "category": 6,
+    "name": "Chef",
+    "description": "French lettuce, egg, ham, tomato, gouda cheese, chef sauce",
+    "price": "4.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 59,
+  "fields": {
+    "category": 6,
+    "name": "Tuna salad",
+    "description": "French lettuce, cucumber, tuna, carrot, corn, olive oil, vinegar or chef sauce",
+    "price": "4.30",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 60,
+  "fields": {
+    "category": 6,
+    "name": "Greek salad",
+    "description": "Tomato, cucumber, pepper, onion, olive oil, feta",
+    "price": "3.60",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 61,
+  "fields": {
+    "category": 7,
+    "name": "Gouda",
+    "description": "Cheese",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 62,
+  "fields": {
+    "category": 7,
+    "name": "Mozzarella",
+    "description": "Cheese",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 63,
+  "fields": {
+    "category": 7,
+    "name": "Edam",
+    "description": "Cheese",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 64,
+  "fields": {
+    "category": 7,
+    "name": "Roquefort",
+    "description": "Cheese",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 65,
+  "fields": {
+    "category": 7,
+    "name": "Philadelphia",
+    "description": "Cheese",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 66,
+  "fields": {
+    "category": 7,
+    "name": "Tomato",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 67,
+  "fields": {
+    "category": 7,
+    "name": "Pepper",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 68,
+  "fields": {
+    "category": 7,
+    "name": "Corn",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 69,
+  "fields": {
+    "category": 7,
+    "name": "Olives",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 70,
+  "fields": {
+    "category": 7,
+    "name": "Lettuce",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 71,
+  "fields": {
+    "category": 7,
+    "name": "Mushrooms",
+    "description": "Vegetables",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 72,
+  "fields": {
+    "category": 7,
+    "name": "Tyrosalata",
+    "description": "Cheese spread",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 73,
+  "fields": {
+    "category": 7,
+    "name": "Tyrokafteri",
+    "description": "Spicy cheese spread",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 74,
+  "fields": {
+    "category": 7,
+    "name": "Garden salad",
+    "description": "Salads & spreads",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 75,
+  "fields": {
+    "category": 7,
+    "name": "Ham salad / Hungarian salad",
+    "description": "Salads & spreads",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 76,
+  "fields": {
+    "category": 7,
+    "name": "Russian salad",
+    "description": "Salads & spreads",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 77,
+  "fields": {
+    "category": 7,
+    "name": "Ham",
+    "description": "Cold cuts",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 78,
+  "fields": {
+    "category": 7,
+    "name": "Bacon",
+    "description": "Cold cuts",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 79,
+  "fields": {
+    "category": 7,
+    "name": "Turkey",
+    "description": "Cold cuts",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 80,
+  "fields": {
+    "category": 7,
+    "name": "Smoked pork",
+    "description": "Cold cuts",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 81,
+  "fields": {
+    "category": 7,
+    "name": "Air-dried salami",
+    "description": "Cold cuts",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 82,
+  "fields": {
+    "category": 7,
+    "name": "Village sausage",
+    "description": "Sausages",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 83,
+  "fields": {
+    "category": 7,
+    "name": "Frankfurter sausage",
+    "description": "Sausages",
+    "price": "1.00",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 84,
+  "fields": {
+    "category": 7,
+    "name": "Mayonnaise",
+    "description": "Sauces",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 85,
+  "fields": {
+    "category": 7,
+    "name": "BBQ",
+    "description": "Sauces",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 86,
+  "fields": {
+    "category": 7,
+    "name": "Mustard, ketchup, Tabasco",
+    "description": "Sauces",
+    "price": "0.70",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 87,
+  "fields": {
+    "category": 7,
+    "name": "Egg",
+    "description": "Extra",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 88,
+  "fields": {
+    "category": 7,
+    "name": "Potato chips",
+    "description": "Extra",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "main.menuitem",
+  "pk": 89,
+  "fields": {
+    "category": 7,
+    "name": "Sticks",
+    "description": "Extra",
+    "price": "0.50",
+    "price_double": null
+  }
+},
+{
+  "model": "eshop.category",
+  "pk": 1,
+  "fields": {
+    "name": "Clothing"
+  }
+},
+{
+  "model": "eshop.category",
+  "pk": 2,
+  "fields": {
+    "name": "Drinkware"
+  }
+},
+{
+  "model": "eshop.category",
+  "pk": 3,
+  "fields": {
+    "name": "Accessories"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "T-shirts"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Hoodies & Jackets"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Sweatshirts"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 4,
+  "fields": {
+    "category": 1,
+    "name": "Polo shirts"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 5,
+  "fields": {
+    "category": 2,
+    "name": "Bottles"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 6,
+  "fields": {
+    "category": 2,
+    "name": "Cups"
+  }
+},
+{
+  "model": "eshop.subcategory",
+  "pk": 7,
+  "fields": {
+    "category": 3,
+    "name": "Keychains"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 1,
+  "fields": {
+    "subcategory": 1,
+    "name": "LaBov T-shirt, black",
+    "description": "100% cotton t-shirt with the LaBov logo.",
+    "price": "18.00",
+    "color": "Black",
+    "quantity": 14,
+    "image": "img/eshop/01-black-tshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 2,
+  "fields": {
+    "subcategory": 1,
+    "name": "LaBov T-shirt, white",
+    "description": "100% cotton t-shirt with the LaBov logo.",
+    "price": "18.00",
+    "color": "White",
+    "quantity": 13,
+    "image": "img/eshop/02-white-tshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 3,
+  "fields": {
+    "subcategory": 1,
+    "name": "LaBov T-shirt, green",
+    "description": "100% cotton t-shirt with the LaBov logo.",
+    "price": "18.00",
+    "color": "Green",
+    "quantity": 7,
+    "image": "img/eshop/03-green-tshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 4,
+  "fields": {
+    "subcategory": 1,
+    "name": "LaBov T-shirt, beige",
+    "description": "100% cotton t-shirt with the LaBov logo.",
+    "price": "18.00",
+    "color": "Beige",
+    "quantity": 0,
+    "image": "img/eshop/04-beige-tshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 5,
+  "fields": {
+    "subcategory": 2,
+    "name": "LaBov Hoodie, grey",
+    "description": "Warm cotton hoodie with a front pocket and the LaBov logo.",
+    "price": "35.00",
+    "color": "Grey",
+    "quantity": 8,
+    "image": "img/eshop/05-grey-hoodie.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 6,
+  "fields": {
+    "subcategory": 4,
+    "name": "LaBov Polo shirt, white",
+    "description": "Cotton polo shirt with a small LaBov logo on the chest.",
+    "price": "25.00",
+    "color": "White",
+    "quantity": 10,
+    "image": "img/eshop/06-white-polo-shirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 7,
+  "fields": {
+    "subcategory": 3,
+    "name": "LaBov Sweatshirt, black",
+    "description": "Crew-neck cotton sweatshirt with the LaBov logo.",
+    "price": "30.00",
+    "color": "Black",
+    "quantity": 8,
+    "image": "img/eshop/07-black-sweatshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 8,
+  "fields": {
+    "subcategory": 5,
+    "name": "LaBov Bottle, stainless steel",
+    "description": "Stainless steel bottle with the LaBov logo, 500 ml.",
+    "price": "15.00",
+    "color": "Silver",
+    "quantity": 12,
+    "image": "img/eshop/08-stainless-steel-bottle.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 9,
+  "fields": {
+    "subcategory": 5,
+    "name": "LaBov Bottle, white",
+    "description": "Insulated bottle with the LaBov logo, 500 ml.",
+    "price": "16.00",
+    "color": "White",
+    "quantity": 12,
+    "image": "img/eshop/09-white-bottle.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 10,
+  "fields": {
+    "subcategory": 5,
+    "name": "LaBov Bottle, black",
+    "description": "Insulated bottle with the LaBov logo, 500 ml.",
+    "price": "16.00",
+    "color": "Black",
+    "quantity": 12,
+    "image": "img/eshop/10-black-bottle.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 11,
+  "fields": {
+    "subcategory": 2,
+    "name": "LaBov Hoodie, green",
+    "description": "Warm cotton hoodie with a front pocket and the LaBov logo.",
+    "price": "35.00",
+    "color": "Green",
+    "quantity": 8,
+    "image": "img/eshop/11-green-hoodie.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 12,
+  "fields": {
+    "subcategory": 2,
+    "name": "LaBov Hoodie, white",
+    "description": "Warm cotton hoodie with a front pocket and the LaBov logo.",
+    "price": "35.00",
+    "color": "White",
+    "quantity": 8,
+    "image": "img/eshop/12-white-hoodie.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 13,
+  "fields": {
+    "subcategory": 4,
+    "name": "LaBov Polo shirt, black",
+    "description": "Cotton polo shirt with a small LaBov logo on the chest.",
+    "price": "25.00",
+    "color": "Black",
+    "quantity": 10,
+    "image": "img/eshop/13-black-polo-shirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 14,
+  "fields": {
+    "subcategory": 4,
+    "name": "LaBov Polo shirt, green",
+    "description": "Cotton polo shirt with a small LaBov logo on the chest.",
+    "price": "25.00",
+    "color": "Green",
+    "quantity": 10,
+    "image": "img/eshop/14-green-polo-shirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 15,
+  "fields": {
+    "subcategory": 2,
+    "name": "LaBov Zip jacket, black",
+    "description": "Zip-up hooded jacket with the LaBov logo.",
+    "price": "40.00",
+    "color": "Black",
+    "quantity": 6,
+    "image": "img/eshop/15-black-jacket.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 16,
+  "fields": {
+    "subcategory": 2,
+    "name": "LaBov Zip jacket, white",
+    "description": "Zip-up hooded jacket with the LaBov logo.",
+    "price": "40.00",
+    "color": "White",
+    "quantity": 6,
+    "image": "img/eshop/16-white-jacket.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 17,
+  "fields": {
+    "subcategory": 3,
+    "name": "LaBov Sweatshirt, green",
+    "description": "Crew-neck cotton sweatshirt with the LaBov logo.",
+    "price": "30.00",
+    "color": "Green",
+    "quantity": 8,
+    "image": "img/eshop/17-green-sweatshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 18,
+  "fields": {
+    "subcategory": 3,
+    "name": "LaBov Sweatshirt, white",
+    "description": "Crew-neck cotton sweatshirt with the LaBov logo.",
+    "price": "30.00",
+    "color": "White",
+    "quantity": 8,
+    "image": "img/eshop/18-white-sweatshirt.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 19,
+  "fields": {
+    "subcategory": 5,
+    "name": "LaBov Bottle, cream",
+    "description": "Insulated bottle with the LaBov logo, 500 ml.",
+    "price": "16.00",
+    "color": "Cream",
+    "quantity": 12,
+    "image": "img/eshop/19-cream-bottle.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 20,
+  "fields": {
+    "subcategory": 6,
+    "name": "LaBov Tumbler, black",
+    "description": "Insulated travel tumbler for your coffee on the go, 500 ml.",
+    "price": "18.00",
+    "color": "Black",
+    "quantity": 15,
+    "image": "img/eshop/20-black-tumbler.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 21,
+  "fields": {
+    "subcategory": 7,
+    "name": "LaBov Keychain, black round",
+    "description": "Round keychain with the LaBov logo.",
+    "price": "4.00",
+    "color": "Black",
+    "quantity": 30,
+    "image": "img/eshop/21-black-keychain.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 22,
+  "fields": {
+    "subcategory": 7,
+    "name": "LaBov Keychain, leather",
+    "description": "Brown leather keychain with the LaBov logo.",
+    "price": "6.00",
+    "color": "Brown",
+    "quantity": 20,
+    "image": "img/eshop/22-leather-keychain.jpg"
+  }
+},
+{
+  "model": "eshop.product",
+  "pk": 23,
+  "fields": {
+    "subcategory": 7,
+    "name": "LaBov Keychain, green",
+    "description": "Green rubber keychain with the LaBov logo.",
+    "price": "4.00",
+    "color": "Green",
+    "quantity": 30,
+    "image": "img/eshop/23-green-keychain.jpg"
+  }
+}
+]
